@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar Homes | AI Sales Agent Dashboard</title>
+    <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <header class="sidebar-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Northstar Homes</h1>
+                    <span>PROJECT: NORTHSTAR ONE</span>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <div class="api-badge" id="apiBadge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text" id="apiBadgeText">Simulating Agent</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-dashboard">
+            <!-- Left Side: Chat Section -->
+            <section class="chat-section glass-panel">
+                <div class="section-header">
+                    <div class="agent-profile">
+                        <div class="agent-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span class="active-dot"></span>
+                        </div>
+                        <div class="agent-info">
+                            <h3>Alia</h3>
+                            <span>AI Sales Assistant (Gurugram Sales Team)</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="resetBtn" title="Reset Conversation" class="btn btn-icon">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Scroll Container -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message">
+                        <div class="msg-content">
+                            <p>Hi, I am Alia from Northstar Homes. Welcome! Ask me anything about our premium project, Northstar One, located in Sector 79, Gurugram.</p>
+                        </div>
+                        <span class="msg-time">Just now</span>
+                    </div>
+                </div>
+
+                <!-- Quick Action Chips -->
+                <div class="quick-chips">
+                    <button class="chip" data-msg="Hi Alia, tell me about Northstar One configurations and prices.">Prices & Config</button>
+                    <button class="chip" data-msg="Mujhe 3 BHK dekhna hai, starting price kya hai?">3 BHK Hinglish</button>
+                    <button class="chip" data-msg="Price is too expensive, is there any discount?">Price Objection & Discount</button>
+                    <button class="chip" data-msg="I want to book a site visit for Saturday morning at 11 AM.">Book Site Visit</button>
+                    <button class="chip" data-msg="I am busy right now, please call me back tomorrow.">I'm Busy</button>
+                    <button class="chip" data-msg="Stop messaging me and remove my number.">Stop / DND</button>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area">
+                    <input type="text" id="userInput" placeholder="Type your message in English, Hindi, or Hinglish..." autocomplete="off">
+                    <button id="sendBtn" class="btn btn-primary">
+                        <span class="send-text">Send</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Dashboard Details & Controls -->
+            <section class="dashboard-controls">
+                <!-- Row 1: Live Memory (Qualification Status) -->
+                <div class="control-panel glass-panel" id="memoryPanel">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-database panel-icon"></i>
+                        <h2>Live Conversation Memory</h2>
+                        <span class="pulse-tag">Live Sync</span>
+                    </div>
+                    <div class="memory-grid">
+                        <div class="memory-card" id="cardName">
+                            <div class="card-icon"><i class="fa-solid fa-user"></i></div>
+                            <div class="card-info">
+                                <label>Customer Name</label>
+                                <span class="card-val" id="memName">-</span>
+                            </div>
+                        </div>
+                        <div class="memory-card" id="cardPhone">
+                            <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="card-info">
+                                <label>Contact Number</label>
+                                <span class="card-val" id="memPhone">-</span>
+                            </div>
+                        </div>
+                        <div class="memory-card" id="cardConfig">
+                            <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="card-info">
+                                <label>Configuration</label>
+                                <span class="card-val" id="memConfig">-</span>
+                            </div>
+                        </div>
+                        <div class="memory-card" id="cardBudget">
+                            <div class="card-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                            <div class="card-info">
+                                <label>Estimated Budget</label>
+                                <span class="card-val" id="memBudget">-</span>
+                            </div>
+                        </div>
+                        <div class="memory-card" id="cardStatus">
+                            <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="card-info">
+                                <label>Site Visit Status</label>
+                                <span class="card-val status-badge not-offered" id="memStatus">Not Offered</span>
+                            </div>
+                        </div>
+                        <div class="memory-card" id="cardVisitDetails">
+                            <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="card-info">
+                                <label>Scheduled Visit</label>
+                                <span class="card-val" id="memVisitDetails">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Simulators & Action Toggles -->
+                <div class="control-panel glass-panel">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-sliders panel-icon"></i>
+                        <h2>Simulation Controls</h2>
+                    </div>
+                    <div class="simulation-switches">
+                        <div class="switch-row">
+                            <div class="switch-info">
+                                <h3>Simulate Booking Behavior</h3>
+                                <p>Force site-visit bookings to fail to test recovery prompt logic.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="bookingFailureToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="button-actions-row">
+                            <button id="endChatBtn" class="btn btn-warning btn-full">
+                                <i class="fa-solid fa-chart-line"></i>
+                                End Chat & Generate Analytics
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Automated Test Runner -->
+                <div class="control-panel glass-panel">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-microchip panel-icon"></i>
+                        <h2>Interactive Scenario Replays</h2>
+                    </div>
+                    <div class="scenarios-list">
+                        <div class="scenario-card">
+                            <div class="scenario-meta">
+                                <h3>Scenario A: Successful Booking</h3>
+                                <p>Qualifies interest in a 3 BHK, handles pricing, and books a site visit.</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm run-scenario-btn" data-scenario="a">Run Replay</button>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-meta">
+                                <h3>Scenario B: Booking Failure</h3>
+                                <p>Raises pricing concerns, tries to book a site visit, triggers a booking failure, and requests callback.</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm run-scenario-btn" data-scenario="b">Run Replay</button>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-meta">
+                                <h3>Scenario C: DND & Disengagement</h3>
+                                <p>Uninterested customer demanding that communications stop immediately.</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm run-scenario-btn" data-scenario="c">Run Replay</button>
+                        </div>
+                        <div class="scenario-card">
+                            <div class="scenario-meta">
+                                <h3>Scenario D: Unknowns & Escalation</h3>
+                                <p>Asks for discounts and exact floor plans, then requests a human agent.</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm run-scenario-btn" data-scenario="d">Run Replay</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Overlay: Post-Conversation Analytics Modal -->
+        <div class="modal-overlay" id="analyticsModal">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2><i class="fa-solid fa-receipt"></i> Conversation Analytics</h2>
+                    <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="analytics-metrics">
+                        <div class="metric-box">
+                            <label>Language Preferred</label>
+                            <span id="analyticLanguage">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Budget Range</label>
+                            <span id="analyticBudget">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Configuration</label>
+                            <span id="analyticConfig">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Interest Level</label>
+                            <span id="analyticInterest" class="interest-badge">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Site Visit Status</label>
+                            <span id="analyticVisit" class="status-badge">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Follow-up Requirement</label>
+                            <span id="analyticFollowup">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Escalation Status</label>
+                            <span id="analyticEscalated" class="escalated-badge">-</span>
+                        </div>
+                        <div class="metric-box">
+                            <label>Key Objection Handled</label>
+                            <span id="analyticObjection">-</span>
+                        </div>
+                    </div>
+                    <div class="analytics-summary-box">
+                        <h3>Customer Profile Summary</h3>
+                        <p id="analyticSummary">Loading transcript analysis...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="modalOkBtn">Close Analytics</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Injection -->
+    <script src="/app.js"></script>
+</body>
+</html>
